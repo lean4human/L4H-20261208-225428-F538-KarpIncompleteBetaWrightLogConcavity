@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=0 the quotient specializes to Γ(a+b)/(Γ(b)Γ(a+1)).",
+      "clause": "Gamma-series-coefficient",
+      "conclusion": "The Lean definition equals the degree-j coefficient of the normalized series in equation (1).",
+      "definitions": "The numerator and the two denominator factors agree with equation (1).",
+      "dependencies": "Real.Gamma is supplied by the frozen Mathlib import.",
+      "hypotheses": "Positivity of a and b makes all Gamma arguments positive, including under the shifts.",
+      "nonvacuity": "For a=b=1 the quotient equals 1 for every j.",
+      "quantifiers": "Both a and b are real and j is natural.",
+      "scope_and_credit": "Karp’s equation (1), p. 3, supplies this normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one summand at n=0. For every index used, n−k is the usual nonnegative complement.",
+      "clause": "normalized-Turan-coefficient",
+      "conclusion": "The finite difference is the coefficient of the normalized Turán difference in equations (3) and (4).",
+      "definitions": "The first product uses b+α and b+β. The subtracted product uses b and b+α+β. The other parameter is a in all factors.",
+      "dependencies": "Equation (1) and the Cauchy product of convergent series on 0<x<1 establish the identification.",
+      "hypotheses": "Positive b, α and β keep all shifted parameters positive.",
+      "nonvacuity": "At n=0 and a=b=α=β=1 the coefficient is 2·2−1·3=1.",
+      "quantifiers": "The degree n is natural. The summation covers precisely k=0,…,n.",
+      "scope_and_credit": "Karp’s equations (3) and (4), p. 9, concern shifts in b. Equation (6) addresses the distinct shifts in a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero and equal positive shifts are included. Zero parameter values and zero shifts are outside the source hypotheses.",
+      "clause": "strict-positivity-in-every-degree",
+      "conclusion": "The inequality is 0 < φ_n for every degree. The order and strictness agree with Conjecture 1.",
+      "definitions": "The target uses the same normalized coefficient at each degree.",
+      "dependencies": "The frozen target elaborates with the pinned Lean and Mathlib versions. The cited TrureTuring result proves this proposition.",
+      "hypotheses": "All four inequalities are strict positivity. The series variable x can be omitted because the coefficient is independent of it.",
+      "nonvacuity": "The positive parameters (1,1,1,1), degree zero and x=1/2 satisfy the relevant domains.",
+      "quantifiers": "The proposition is universal in every positive real a, b, α, β and each natural n.",
+      "scope_and_credit": "D. B. Karp posed Conjecture 1 in the 2015 preprint. Corollary 4 supplies the positive-integer α and β ≥ α−1, β > 0 case. The TrureTuring contribution covers all positive real shifts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1004c987c3365ff4f9d54eecdaa5859c56fa1f609cce3d57c5059ce017ae63f0",
+  "repository": "lean4human/L4H-20261208-225428-F538-KarpIncompleteBetaWrightLogConcavity",
+  "reviewer_operation": "site-review-kxOskNoctBmCuOGmaio_4sxweKOJM-QRc1uEk87xy0k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The displayed quotient, normalized Cauchy coefficient and universal strict positivity account for equations (1), (3), (4) and every substantive condition of Conjecture 1 in arXiv:1509.05120v1. The preceding question about the same φ coefficients uses the same parameter domain. The x interval is nonempty and φ_n is independent of x. The distinct first-parameter Conjecture 2 uses the coefficients ψ_n of equation (6).",
+  "source_digest": "1bbbb8ab7fc4787fa3b58f4e14a8071e46cbd193e8ed6d693860e5f2cb2a4378",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "定理 1 给出了函数的逐点对数凹性。猜想进一步要求归一化图兰差的各次系数均严格为正，并将推论 4 的系数结论推广到任意正实数移位。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n=0. The source assumes positive parameters and shifts and uses x strictly between zero and one.",
+        "correspondence": {
+          "conclusion": "For each natural number n including zero the coefficient φ_n is strictly positive.",
+          "correspondence": "Each shifted factor of (3) expands by (1). Both products have the prefactor in (4), and the remaining Cauchy coefficient is the exact finite Lean sum. Since the coefficient is independent of x and (0,1) is nonempty, eliminating x preserves the proposition.",
+          "definitions": "Equation (1), p. 3, gives c_j(a,b) as Γ(a+b+j)/(Γ(b)Γ(a+j+1)). Equations (3) and (4), p. 9, give φ_n by the Cauchy product after dividing out x^(2a)(1−x)^(2b+α+β).",
+          "hypotheses": "The four parameters a, b, α and β are positive real numbers. The series description uses x ∈ (0,1).",
+          "reviewer": "site-review-kxOskNoctBmCuOGmaio_4sxweKOJM-QRc1uEk87xy0k",
+          "scope": "This is the full second-parameter Conjecture 1. Conjecture 2 concerns first-parameter shifts and two sign regimes. Corollary 4 in the same paper establishes the restricted integer-shift case of Conjecture 1.",
+          "source_statement": "D. B. Karp, arXiv:1509.05120v1, §3, Conjecture 1, p. 10, and the positivity question following equation (4), p. 9."
+        },
+        "dependencies": "The target imports Mathlib.Analysis.SpecialFunctions.Gamma.Basic and uses real Gamma and a finite sum.",
+        "domains": "Real a, b, α, β are strictly positive. All gamma arguments are positive at admissible parameters and natural indices. The Cauchy product uses k from 0 to n inclusive.",
+        "evidence": {
+          "audit_sha256": "cd4cde5dce16fc85ecd54be540da8b19ef5cbd231e56749e0597f41155653008",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1004c987c3365ff4f9d54eecdaa5859c56fa1f609cce3d57c5059ce017ae63f0"
+        },
+        "nonvacuity": "The four parameters may all be 1 and n may be 0. The analytic expansion may be read at x=1/2.",
+        "preparer": "site-publication-c87bdba40dd3d922c472931b0c12073d8c1d9204",
+        "reviewer": "site-review-kxOskNoctBmCuOGmaio_4sxweKOJM-QRc1uEk87xy0k",
+        "source_sha256": "1bbbb8ab7fc4787fa3b58f4e14a8071e46cbd193e8ed6d693860e5f2cb2a4378",
+        "target_digest": "eb75d0aaf1b50507169d210cc73302b85d15b0fae3fa872c73db58ec335e98da"
+      },
       "source": {
         "authors": [
           "D. B. Karp"
@@ -34,7 +58,7 @@
         "revision": "c87bdba40dd3d922c472931b0c12073d8c1d9204",
         "sha256": "1bbbb8ab7fc4787fa3b58f4e14a8071e46cbd193e8ed6d693860e5f2cb2a4378"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eb75d0aaf1b50507169d210cc73302b85d15b0fae3fa872c73db58ec335e98da"
     }
   }
