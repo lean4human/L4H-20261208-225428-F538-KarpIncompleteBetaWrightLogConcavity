@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "c_j(a,b)=\\frac{\\Gamma(a+b+j)}{\\Gamma(b)\\Gamma(a+j+1)},\\qquad",
+      "id": "Gamma-series-coefficient",
+      "lean_fragment": "Real.Gamma (a + b + j) / (Real.Gamma b * Real.Gamma (a + j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\varphi_n=\\sum_{k=0}^{n}\n\\bigl[c_k(a,b+\\alpha)c_{n-k}(a,b+\\beta)\n      -c_k(a,b)c_{n-k}(a,b+\\alpha+\\beta)\\bigr].",
+      "id": "normalized-Turan-coefficient",
+      "lean_fragment": "∑ k ∈ Finset.range (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\varphi_n>0$ for every $n=0,1,2,\\ldots$ and every choice of $a,b,\\alpha,\\beta$ satisfying the assumptions? This is strict coefficientwise Wright log-concavity in $b$.",
+      "id": "strict-positivity-in-every-degree",
+      "lean_fragment": "∀ n : ℕ, 0 < Karp2016IncompleteBeta.phi a b α β n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c87bdba40dd3d922c472931b0c12073d8c1d9204",
+  "reading": {
+    "en": {
+      "contribution": "The target states strict positivity of the finite Cauchy-product difference for every positive real a, b, α, β and every natural degree n. The coefficients are independent of x.",
+      "credit": "Karp posed Conjecture 1 in the 2015 preprint and established strict positivity in Corollary 4 for positive integer α and positive β with β ≥ α − 1. TrureTuring’s D5.S3.Analytic.IncompleteBeta.Result.result proves strict positivity for all positive real a, b, α and β at every degree, using a comparison of beta means at fixed total shape. The fixed Blueprint records the resolution as Theorem 1.2, and the fixed dossier credits ChatGPT Pro assistance with deriving the proof route.",
+      "motivation": "Theorem 1 gives pointwise positivity of the second-parameter Turán difference. Conjecture 1 asks for strictly positive coefficients at each degree after removal of the common positive factor.",
+      "statement": "Let $I_x(a,b)$ be the normalized incomplete beta function. Use the series of equation (1) to define $c_j(a,b)$.\n\n$$\nc_j(a,b)=\\frac{\\Gamma(a+b+j)}{\\Gamma(b)\\Gamma(a+j+1)},\\qquad\nx^{-a}(1-x)^{-b}I_x(a,b)=\\sum_{j=0}^{\\infty}c_j(a,b)x^j .\n$$\n\nEquations (3) and (4) give the coefficient $\\varphi_n$ of $x^n$ in the normalized Turán difference\n\n$$\nx^{-2a}(1-x)^{-2b-\\alpha-\\beta}\n\\bigl[I_x(a,b+\\alpha)I_x(a,b+\\beta)-I_x(a,b)I_x(a,b+\\alpha+\\beta)\\bigr].\n$$\n\nBy the Cauchy product,\n\n$$\n\\varphi_n=\\sum_{k=0}^{n}\n\\bigl[c_k(a,b+\\alpha)c_{n-k}(a,b+\\beta)\n      -c_k(a,b)c_{n-k}(a,b+\\alpha+\\beta)\\bigr].\n$$\n\nIs $\\varphi_n>0$ for every $n=0,1,2,\\ldots$ and every choice of $a,b,\\alpha,\\beta$ satisfying the assumptions? This is strict coefficientwise Wright log-concavity in $b$.",
+      "title": "Karp’s Conjecture 1 on coefficientwise Wright log-concavity of the normalized incomplete beta series in b"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求任意正实数 a、b、α、β 和每个自然数次数 n 的有限柯西乘积差严格为正。系数与 x 无关。",
+      "credit": "D. B. Karp 在 2015 年预印本提出猜想 1，并在推论 4 证明 α 为正整数且 β > 0、β ≥ α − 1 时的正性。TrureTuring 的固定声明 D5.S3.Analytic.IncompleteBeta.Result.result 证明所有正实参数的情形，Blueprint 将其登记为定理 1.2。固定档案记录了 ChatGPT Pro 对证明思路的辅助。",
+      "motivation": "定理 1 给出关于第二参数的图兰差逐点为正。猜想 1 要求除去共同正因子后，各次幂的系数均严格为正。",
+      "statement": "设 $I_x(a,b)$ 为正则化不完全贝塔函数。用式 (1) 的级数定义 $c_j(a,b)$。\n\n$$\nc_j(a,b)=\\frac{\\Gamma(a+b+j)}{\\Gamma(b)\\Gamma(a+j+1)},\\qquad\nx^{-a}(1-x)^{-b}I_x(a,b)=\\sum_{j=0}^{\\infty}c_j(a,b)x^j .\n$$\n\n由式 (3) 和式 (4)，$\\varphi_n$ 是下列归一化图兰差的 $x^n$ 项系数。\n\n$$\nx^{-2a}(1-x)^{-2b-\\alpha-\\beta}\n\\bigl[I_x(a,b+\\alpha)I_x(a,b+\\beta)-I_x(a,b)I_x(a,b+\\alpha+\\beta)\\bigr].\n$$\n\n按柯西乘积计算可得\n\n$$\n\\varphi_n=\\sum_{k=0}^{n}\n\\bigl[c_k(a,b+\\alpha)c_{n-k}(a,b+\\beta)\n      -c_k(a,b)c_{n-k}(a,b+\\alpha+\\beta)\\bigr].\n$$\n\n对每个 $n=0,1,2,\\ldots$ 及每组满足假设的 $a,b,\\alpha,\\beta$，是否都有 $\\varphi_n>0$？这就是关于 $b$ 的严格逐系数 Wright 对数凹性。",
+      "title": "正则化不完全贝塔函数的级数关于 b 的逐系数 Wright 对数凹性（Karp 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-225428-F538-KarpIncompleteBetaWrightLogConcavity",
+  "review_scope": {
+    "boundary_cases": "The target includes n=0. The source assumes positive parameters and shifts and uses x strictly between zero and one.",
+    "correspondence": {
+      "conclusion": "For each natural number n including zero the coefficient φ_n is strictly positive.",
+      "correspondence": "Each shifted factor of (3) expands by (1). Both products have the prefactor in (4), and the remaining Cauchy coefficient is the exact finite Lean sum. Since the coefficient is independent of x and (0,1) is nonempty, eliminating x preserves the proposition.",
+      "definitions": "Equation (1), p. 3, gives c_j(a,b) as Γ(a+b+j)/(Γ(b)Γ(a+j+1)). Equations (3) and (4), p. 9, give φ_n by the Cauchy product after dividing out x^(2a)(1−x)^(2b+α+β).",
+      "hypotheses": "The four parameters a, b, α and β are positive real numbers. The series description uses x ∈ (0,1).",
+      "reviewer": "site-review-kxOskNoctBmCuOGmaio_4sxweKOJM-QRc1uEk87xy0k",
+      "scope": "This is the full second-parameter Conjecture 1. Conjecture 2 concerns first-parameter shifts and two sign regimes. Corollary 4 in the same paper establishes the restricted integer-shift case of Conjecture 1.",
+      "source_statement": "D. B. Karp, arXiv:1509.05120v1, §3, Conjecture 1, p. 10, and the positivity question following equation (4), p. 9."
+    },
+    "dependencies": "The target imports Mathlib.Analysis.SpecialFunctions.Gamma.Basic and uses real Gamma and a finite sum.",
+    "domains": "Real a, b, α, β are strictly positive. All gamma arguments are positive at admissible parameters and natural indices. The Cauchy product uses k from 0 to n inclusive.",
+    "nonvacuity": "The four parameters may all be 1 and n may be 0. The analytic expansion may be read at x=1/2.",
+    "preparer": "site-publication-c87bdba40dd3d922c472931b0c12073d8c1d9204",
+    "reviewer": "site-review-kxOskNoctBmCuOGmaio_4sxweKOJM-QRc1uEk87xy0k",
+    "source_sha256": "1bbbb8ab7fc4787fa3b58f4e14a8071e46cbd193e8ed6d693860e5f2cb2a4378",
+    "target_digest": "eb75d0aaf1b50507169d210cc73302b85d15b0fae3fa872c73db58ec335e98da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. B. Karp"
+    ],
+    "locator": "arXiv:1509.05120v1, §3, Conjecture 1 (p. 10), the question after (4) (p. 9), and equations (1), (3), (4).",
+    "path": "README.md",
+    "prior_credit": "Karp posed Conjecture 1 in the 2015 preprint and established strict positivity in Corollary 4 for positive integer α and positive β with β ≥ α − 1. TrureTuring’s D5.S3.Analytic.IncompleteBeta.Result.result proves strict positivity for all positive real a, b, α and β at every degree, using a comparison of beta means at fixed total shape. The fixed Blueprint records the resolution as Theorem 1.2, and the fixed dossier credits ChatGPT Pro assistance with deriving the proof route.",
+    "revision": "c87bdba40dd3d922c472931b0c12073d8c1d9204",
+    "sha256": "1bbbb8ab7fc4787fa3b58f4e14a8071e46cbd193e8ed6d693860e5f2cb2a4378"
+  },
+  "source_digest": "1bbbb8ab7fc4787fa3b58f4e14a8071e46cbd193e8ed6d693860e5f2cb2a4378",
+  "sources": {
+    "README.md": {
+      "sha256": "1bbbb8ab7fc4787fa3b58f4e14a8071e46cbd193e8ed6d693860e5f2cb2a4378"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\n\nopen scoped BigOperators\n\n/-- The coefficient c_j(a,b) in equation (1) of Karp's paper. -/\nnoncomputable def Karp2016IncompleteBeta.coeff (a b : ℝ) (j : ℕ) : ℝ :=\n  Real.Gamma (a + b + j) / (Real.Gamma b * Real.Gamma (a + j + 1))\n\n/-- The coefficient φ_n in equations (3) and (4). -/\nnoncomputable def Karp2016IncompleteBeta.phi (a b α β : ℝ) (n : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (n + 1),\n    (Karp2016IncompleteBeta.coeff a (b + α) k *\n      Karp2016IncompleteBeta.coeff a (b + β) (n - k) -\n      Karp2016IncompleteBeta.coeff a b k *\n        Karp2016IncompleteBeta.coeff a (b + α + β) (n - k))\n\n/-- Karp's Conjecture 1, with the vacuous x ∈ (0,1) coefficient parameter\n    removed because φ_n is independent of x. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b α β : ℝ, 0 < a → 0 < b → 0 < α → 0 < β →\n    ∀ n : ℕ, 0 < Karp2016IncompleteBeta.phi a b α β n\n",
+    "state": "preparing",
+    "target_digest": "eb75d0aaf1b50507169d210cc73302b85d15b0fae3fa872c73db58ec335e98da"
+  },
+  "target_id": "proposition"
+}
